@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>二维码识别器</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 20px;
+            margin: 0;
+            background: #f5f5f5;
+        }
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        #preview {
+            margin: 20px 0;
+            width: 100%;
+            max-width: 400px;
+            height: 300px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background: #fafafa;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        #preview img, #preview video {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+        #result {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background: #fafafa;
+            min-height: 60px;
+            word-break: break-all;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            background: #007cba;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        button:hover {
+            background: #005a8b;
+        }
+        .status {
+            margin: 10px 0;
+            padding: 8px;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        .success { background: #d4edda; color: #155724; }
+        .error { background: #f8d7da; color: #721c24; }
+        .info { background: #d1ecf1; color: #0c5460; }
+        #canvas {
+            display: none;
+        }
+        .overlay {
+            color: #666;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>二维码识别器</h1>
+        
+        <div class="status info">选择图片或使用摄像头扫描二维码</div>
+        
+        <div>
+            <button id="cameraBtn">打开摄像头</button>
+            <input type="file" id="fileInput" accept="image/*" style="display: none;">
+            <button id="fileBtn">选择图片</button>
+            <button id="stopBtn" style="display: none;">停止扫描</button>
+        </div>
+        
+        <div id="preview">
+            <div class="overlay">等待输入...</div>
+        </div>
+        
+        <div id="result">识别结果将显示在这里</div>
+        
+        <canvas id="canvas"></canvas>
+    </div>
+
+    <script src="lib/jsQR.js"></script>
+    <script src="qr-scanner.js"></script>
+</body>
+</html>
